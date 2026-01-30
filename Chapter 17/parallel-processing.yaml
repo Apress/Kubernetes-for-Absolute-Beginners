@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: parallel-processing
+spec:
+  completions: 5
+  parallelism: 2
+  template:
+    spec:
+      containers:
+        - name: processor
+          image: busybox:latest
+          command: ["sh", "-c", "echo 'Processing data...'; sleep 5; echo 'Done!'"]
+      restartPolicy: OnFailure

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: temp-storage-pod
+spec:
+  containers:
+  - name: main-app
+    image: nginx:latest
+    volumeMounts:
+    - name: scratch-space
+      mountPath: /tmp/cache
+  - name: sidecar
+    image: alpine:latest
+    volumeMounts:
+    - name: scratch-space
+      mountPath: /var/data
+  volumes:
+  - name: scratch-space
+    emptyDir: {}

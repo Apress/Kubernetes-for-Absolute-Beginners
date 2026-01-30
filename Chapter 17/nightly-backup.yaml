@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-backup
+spec:
+  schedule: "0 2 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: backup
+              image: busybox:latest
+              command: ["sh", "-c", "echo 'Running nightly backup...'; sleep 5; echo 'Backup complete!'"]
+          restartPolicy: OnFailure

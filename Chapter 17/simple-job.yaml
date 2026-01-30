@@ -1,0 +1,12 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: simple-backup
+spec:
+  template:
+    spec:
+      containers:
+        - name: backup-container
+          image: busybox:latest
+          command: ["sh", "-c", "echo 'Starting backup...'; sleep 10; echo 'Backup completed!'"]
+      restartPolicy: Never

@@ -1,0 +1,15 @@
+apiVersion: v1 
+kind: Pod 
+metadata: 
+  name: data-app 
+spec: 
+  containers: 
+  - name: app 
+    image: nginx:latest 
+    volumeMounts: 
+    - name: data-volume 
+      mountPath: /data 
+  volumes: 
+  - name: data-volume 
+    persistentVolumeClaim: 
+      claimName: app-data
